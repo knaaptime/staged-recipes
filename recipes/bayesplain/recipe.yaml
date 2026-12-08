@@ -1,0 +1,54 @@
+context:
+  name: bayesplain
+  version: "0.3.0"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/b/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 3e8aa7126504bcb8bcf8793505b385cf63eb5f3c8daf749107797e482e6da7eb
+
+build:
+  noarch: python
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77.0
+    - setuptools-scm >=6.2
+  run:
+    - python >=${{ python_min }}
+    - numpy
+    - scipy
+
+tests:
+  - python:
+      imports:
+        - bayesplain
+      pip_check: true
+      python_version: ${{ python_min }}.*
+  # Names load on first use, so a plain import proves little; load them all.
+  - script:
+      - if: unix
+        then: EAGER_IMPORT=1 python -c "import bayesplain"
+        else: set EAGER_IMPORT=1 && python -c "import bayesplain"
+    requirements:
+      run:
+        - python ${{ python_min }}.*
+
+about:
+  homepage: https://github.com/knaaptime/bayesplain
+  summary: Bayesian answers to the questions frequentist tests are usually asked
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  documentation: https://knaaptime.com/bayesplain/stable/
+  repository: https://github.com/knaaptime/bayesplain
+
+extra:
+  recipe-maintainers:
+    - knaaptime
