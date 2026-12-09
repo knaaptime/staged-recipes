@@ -1,6 +1,6 @@
 context:
   name: bayesplain
-  version: "0.3.2"
+  version: "0.3.3"
 
 package:
   name: ${{ name }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/b/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: 7dc6b6a369afc85a3a15be4a0c578dc88bd6033b22b7d10fcd97251da8dd4fb7
+  sha256: 536569b93b417070244e5b9d7adf934524d38ff7ad766faf96f833e99b54f711
 
 build:
   noarch: python
